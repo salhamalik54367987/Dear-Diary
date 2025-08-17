@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Cute Diary 💕</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(135deg, #ffe4f2, #ffd1dc);
+      text-align: center;
+      padding: 20px;
+      color: #444;
+    }
+
+    h1 {
+      color: #ff69b4;
+      margin-bottom: 10px;
+    }
+
+    textarea {
+      width: 90%;
+      height: 150px;
+      border-radius: 15px;
+      border: 2px solid #ff69b4;
+      padding: 15px;
+      font-size: 16px;
+      outline: none;
+      resize: none;
+      background: #fff0f5;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    button {
+      background: #ff69b4;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 25px;
+      font-size: 16px;
+      margin-top: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ff4081;
+    }
+
+    .entries {
+      margin-top: 30px;
+      text-align: left;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .entry {
+      background: white;
+      border-left: 5px solid #ff69b4;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 12px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    }
+
+    .date {
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1>💖 My Cute Diary 💖</h1>
+  <p>Share your feelings here, bestie ✨</p>
+
+  <textarea id="diaryInput" placeholder="Write your thoughts... 🌸"></textarea><br>
+  <button onclick="saveEntry()">Save Entry</button>
+
+  <div class="entries" id="entries">
+    <h2>Your Past Entries 📔</h2>
+  </div>
+
+  <script>
+    function saveEntry() {
+      const text = document.getElementById("diaryInput").value;
+      if (text.trim() === "") return alert("Please write something 🌷");
+
+      const date = new Date().toLocaleString();
+      const entry = { text, date };
+
+      // Save to localStorage
+      let entries = JSON.parse(localStorage.getItem("diaryEntries")) || [];
+      entries.unshift(entry); // add new at top
+      localStorage.setItem("diaryEntries", JSON.stringify(entries));
+
+      document.getElementById("diaryInput").value = "";
+      showEntries();
+    }
+
+    function showEntries() {
+      const entriesDiv = document.getElementById("entries");
+      let entries = JSON.parse(localStorage.getItem("diaryEntries")) || [];
+
+      let html = "<h2>Your Past Entries 📔</h2>";
+      entries.forEach(e => {
+        html += `
+          <div class="entry">
+            <div class="date">${e.date}</div>
+            <div>${e.text}</div>
+          </div>
+        `;
+      });
+      entriesDiv.innerHTML = html;
+    }
+
+    // Load entries on start
+    showEntries();
+  </script>
+</body>
+</html>
